@@ -1,19 +1,22 @@
 <html>
 <body>
 
-<iframe src="http://localhost:5000/transfer" id="f"></iframe>
-
 <script>
-setTimeout(()=>{
-f.contentWindow.postMessage({
-type:"TRANSFER_REQUEST",
-from_account:"ACCT-0005",
-to_account:"ACCT-588960",
-amount:1300
-},"*")
-},2000)
+
+let win = window.open("http://localhost:5000/transfer");
+
+setTimeout(function(){
+
+    win.postMessage({
+        type: "TRANSFER_REQUEST",
+        from_account: "ACCT-0005",
+        to_account: "ACCT-588960",
+        amount: 200
+    }, "*");
+
+}, 2000);
+
 </script>
 
 </body>
-
 </html>
